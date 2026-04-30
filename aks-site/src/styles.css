@@ -1,0 +1,213 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;700;900&display=swap');
+
+@theme inline {
+  --font-display: "Playfair Display", serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-saffron: var(--saffron);
+  --color-ivory: var(--ivory);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Brand palette — political leader */
+  --navy: oklch(0.22 0.07 265);          /* deep navy */
+  --navy-deep: oklch(0.14 0.05 265);     /* near-black navy */
+  --gold: oklch(0.78 0.13 85);           /* refined gold */
+  --gold-soft: oklch(0.88 0.08 88);      /* light champagne */
+  --saffron: oklch(0.74 0.17 55);        /* indian saffron accent */
+  --ivory: oklch(0.985 0.005 90);        /* warm off-white */
+
+  --background: oklch(0.985 0.005 90);
+  --foreground: oklch(0.18 0.04 265);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.04 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.04 265);
+  --primary: oklch(0.22 0.07 265);
+  --primary-foreground: oklch(0.985 0.005 90);
+  --secondary: oklch(0.95 0.01 90);
+  --secondary-foreground: oklch(0.22 0.07 265);
+  --muted: oklch(0.95 0.012 260);
+  --muted-foreground: oklch(0.45 0.03 265);
+  --accent: oklch(0.78 0.13 85);
+  --accent-foreground: oklch(0.18 0.04 265);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0.005 90);
+  --border: oklch(0.9 0.01 260);
+  --input: oklch(0.9 0.01 260);
+  --ring: oklch(0.78 0.13 85);
+
+  /* Gradients */
+  --gradient-hero: linear-gradient(135deg, oklch(0.14 0.05 265 / 0.92) 0%, oklch(0.22 0.07 265 / 0.78) 60%, oklch(0.22 0.07 265 / 0.55) 100%);
+  --gradient-gold: linear-gradient(135deg, var(--gold-soft), var(--gold));
+  --gradient-navy: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 100%);
+  --gradient-saffron: linear-gradient(90deg, transparent, var(--saffron), transparent);
+
+  /* Shadows */
+  --shadow-elegant: 0 30px 60px -30px oklch(0.14 0.05 265 / 0.35);
+  --shadow-gold: 0 10px 40px -15px oklch(0.78 0.13 85 / 0.45);
+  --shadow-card: 0 8px 30px -12px oklch(0.14 0.05 265 / 0.18);
+
+  /* Transitions */
+  --t-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark {
+  --background: oklch(0.14 0.05 265);
+  --foreground: oklch(0.985 0.005 90);
+  --card: oklch(0.18 0.04 265);
+  --card-foreground: oklch(0.985 0.005 90);
+  --primary: oklch(0.78 0.13 85);
+  --primary-foreground: oklch(0.14 0.05 265);
+  --border: oklch(1 0 0 / 10%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-serif-lux { font-family: var(--font-serif); }
+
+  .bg-gradient-hero { background-image: var(--gradient-hero); }
+  .bg-gradient-gold { background-image: var(--gradient-gold); }
+  .bg-gradient-navy { background-image: var(--gradient-navy); }
+
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+
+  .text-gold { color: var(--gold); }
+  .text-navy { color: var(--navy); }
+  .bg-navy { background-color: var(--navy); }
+  .bg-navy-deep { background-color: var(--navy-deep); }
+  .border-gold { border-color: var(--gold); }
+  .bg-ivory { background-color: var(--ivory); }
+
+  /* Glassmorphism */
+  .glass {
+    background: oklch(1 0 0 / 0.06);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid oklch(1 0 0 / 0.12);
+  }
+  .glass-light {
+    background: oklch(1 0 0 / 0.7);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid oklch(0.9 0.01 260 / 0.6);
+  }
+
+  /* Gold divider */
+  .divider-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 900ms var(--t-smooth), transform 900ms var(--t-smooth);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Section heading */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* Tricolor stripe */
+  .stripe-tricolor {
+    background: linear-gradient(90deg,
+      var(--saffron) 0%, var(--saffron) 33.33%,
+      #ffffff 33.33%, #ffffff 66.66%,
+      oklch(0.55 0.13 145) 66.66%, oklch(0.55 0.13 145) 100%);
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .text-shimmer {
+    background: linear-gradient(90deg, var(--gold-soft), var(--gold), var(--gold-soft));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .animate-float { animation: float-slow 6s ease-in-out infinite; }
+}
